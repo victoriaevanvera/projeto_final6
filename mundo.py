@@ -7,7 +7,7 @@ class Mundo:
         #Imagens
         tijolo_img = pygame.image.load('img/tijolo.jpeg')
 
-        #Tijolo
+        #Tijolo (para outros elementos graficos, basta copiar e editar o elemento)
         linha_contagem = 0
         for linha in dados:
             coluna_contagem = 0
