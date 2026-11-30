@@ -1,11 +1,11 @@
 import pygame
 from pygame.locals import *
-from personagem import Personagem
-from mundo import Mundo  # <--- Importa o arquivo mundo.py
+from personagem import Personagem #Arquivo do personagem
+from mundo import Mundo  #Arquivo do mundo
 
 pygame.init()
 
-# Janela de Jogo
+# Janela de Jogo (definições)
 janela_largura = 1280
 janela_altura = 720
 lado_grade = 40
@@ -17,6 +17,19 @@ clock = pygame.time.Clock()
 # Imagem de fundo
 fundo_img = pygame.image.load('img/fundo.jpeg')
 fundo_img = pygame.transform.scale(fundo_img, (janela_largura, janela_altura))
+
+
+# Função para desenhar a grade (opcional)
+def desenhar_grade(tela):
+    cor_linha = (255, 255, 255)  # cor branca 
+    
+    # Linhas verticais (32 colunas)
+    for x in range(0, janela_largura, lado_grade):
+        pygame.draw.line(tela, cor_linha, (x, 0), (x, janela_altura), 1)
+        
+    # Linhas horizontais (18 linhas)
+    for y in range(0, janela_altura, lado_grade):
+        pygame.draw.line(tela, cor_linha, (0, y), (janela_largura, y), 1)
 
 dados_mundo = [
 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -41,7 +54,7 @@ dados_mundo = [
 
 
 # Criando os objetos
-mundo = Mundo(dados_mundo, lado_grade)  # <--- Passa o lado_grade aqui
+mundo = Mundo(dados_mundo, lado_grade) 
 player = Personagem(100, 600, janela_largura, janela_altura)
 
 # Loop Único de Jogo
@@ -53,8 +66,11 @@ while correr:
 
     player.handle_movement(mundo.bloco_list)
 
+    #Desenha em ordem
     janela.blit(fundo_img, (0, 0))
-    mundo.desenho(janela)  # <--- Passa a janela aqui
+    #Para ativar a grade basta apagar a #: 
+    #desenhar_grade(janela)
+    mundo.desenho(janela)  
     player.draw(janela)
 
     pygame.display.update()
