@@ -1,19 +1,24 @@
+import os
 import pygame
 
 class Personagem:
     def __init__(self, x, y, janela_largura, janela_altura):
+        #posição inicial do personagem no mundo
         self.x = x
         self.y = y
+        #tamanho do personagem
         self.width = 72
         self.height = 72
+        #velocidade do deslocamento
         self.speed = 5
 
-        # Guarda o tamanho da tela recebido do arquivo principal
+        # Guarda o tamanho da tela 
         self.janela_largura = janela_largura
         self.janela_altura = janela_altura
 
-        # Carrega e ajusta o tamanho da imagem do personagem (para ele n ficar flutuando na linha)
-        img_bruta = pygame.image.load('img/personagem.png').convert_alpha()
+        # Carrega e ajusta o tamanho da imagem do personagem (para ele não ficar flutuando na linha)
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        img_bruta = pygame.image.load(os.path.join(base_dir, 'img/personagem.png')).convert_alpha()
         area_util = img_bruta.get_bounding_rect()
         img_recortada = img_bruta.subsurface(area_util)
         self.image = pygame.transform.scale(img_recortada, (self.width, self.height))
@@ -21,25 +26,28 @@ class Personagem:
         # Gravidade e pulos
         self.vel_y = 0
         self.gravity = 0.8
-        self.jump_strength = -15 ##Pulo
+        self.jump_strength = -15 ##impulso do pulo
         self.on_ground = False
 
     #Função que define os movimentos
     def handle_movement(self, lista_blocos):
         dx = 0
         keys = pygame.key.get_pressed()
-        
-        if (keys[pygame.K_w] or keys[pygame.K_UP]) and self.on_ground:
+
+        #Pulo == pés no chão
+        if keys[pygame.K_UP] and self.on_ground:
             self.vel_y = self.jump_strength
             self.on_ground = False
-        
-        if keys[pygame.K_a] or keys[pygame.K_LEFT]:
+
+        #Esquerda
+        if keys[pygame.K_LEFT]:
             dx -= self.speed
-        
-        if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
+
+        #Direita
+        if keys[pygame.K_RIGHT]:
             dx += self.speed
 
-        # Aplica gravidade
+        # Aplica a gravidade
         self.vel_y += self.gravity
         if self.vel_y > 15:
             self.vel_y = 15
@@ -84,5 +92,5 @@ class Personagem:
             self.y = 0
             self.vel_y = 0
 
-    def draw(self, janela):
-        janela.blit(self.image, (self.x, self.y))
+    def draw(self, janela, camera_x=0):
+        janela.blit(self.image, (self.x - camera_x, self.y))
