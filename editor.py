@@ -1,15 +1,41 @@
 import os
+import ast
 import pygame
-
-pygame.init()
 
 # Mesmas dimensões 
 janela_largura = 1280
 janela_altura = 720
 lado_grade = 40
+largura_mundo = 7 * janela_largura 
+total_colunas = largura_mundo // 40   # 224 colunas
+total_linhas = 720 // 40              # 18 linhas
+
+#Matriz inicial
+#Recuperar progresso e pequenas alterações
+print("Insira sua matriz (ou digite 'n' para começar do zero):")
+entrada = input().strip()
+
+# Inicia a matriz toda vazia (0 = vazio)
+if entrada.lower() == 'n' or entrada == '':
+    dados_mundo = [[0 for _ in range(total_colunas)] for _ in range(total_linhas)]
+#Matriz já feita
+else:
+    # Lê todas as linhas coladas até encontrar o ']' final
+    linhas_coladas = [entrada]
+    while not linhas_coladas[-1].endswith(']'):
+        linhas_coladas.append(input().strip())
+
+    texto_completo = "".join(linhas_coladas)
+    if "=" in texto_completo:
+        texto_completo = texto_completo.split("=", 1)[1].strip()
+        
+    dados_mundo = ast.literal_eval(texto_completo)
+
+#Inicia o Pygame
+pygame.init()
 
 tela = pygame.display.set_mode((janela_largura, janela_altura))
-pygame.display.set_caption('Editor de Fases - Clique: Alternar | Setas A/D: Câmera | S: Salvar Matriz')
+pygame.display.set_caption('Editor de Fases - Clique: Alternar | S: Salvar Matriz')
 clock = pygame.time.Clock()
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -40,8 +66,7 @@ largura_mundo = len(fundos) * janela_largura
 total_colunas = largura_mundo // lado_grade   # 224 colunas (32 * 7)
 total_linhas = janela_altura // lado_grade    # 18 linhas
 
-# Inicia a matriz toda vazia (0 = vazio)
-dados_mundo = [[0 for _ in range(total_colunas)] for _ in range(total_linhas)]
+
 
 #Quantos pixels deslizou para a direita
 camera_x = 0
