@@ -1,7 +1,7 @@
 import pygame
 
 class Personagem:
-    def __init__(self, x, y, janela_largura, janela_altura):
+    def __init__(self, x, y, largura_mundo, janela_altura):
         self.x = x
         self.y = y
         self.width = 72
@@ -9,7 +9,7 @@ class Personagem:
         self.speed = 5
 
         # Guarda o tamanho da tela recebido do arquivo principal
-        self.janela_largura = janela_largura
+        self.largura_mundo = largura_mundo
         self.janela_altura = janela_altura
 
         # Carrega e ajusta o tamanho da imagem do personagem
@@ -45,7 +45,7 @@ class Personagem:
 
         # Movimentação e colisão horizontal
         self.x += dx
-        self.x = max(0, min(self.x, self.janela_largura - self.width))
+        self.x = max(0, min(self.x, self.largura_mundo - self.width))
         personagem_rect = pygame.Rect(self.x, self.y, self.width, self.height)
         
         for bloco in lista_blocos:
@@ -83,5 +83,8 @@ class Personagem:
             self.y = 0
             self.vel_y = 0
 
-    def draw(self, janela):
-        janela.blit(self.image, (self.x, self.y))
+    def draw(self, janela, camera_x=0):
+        janela.blit(
+        self.image,
+        (self.x - camera_x, self.y)
+    )
