@@ -3,8 +3,11 @@ import pygame
 class Mundo:
     def __init__(self, dados, lado_grade):
         self.bloco_list = []
+        
+        #Imagens
         tijolo_img = pygame.image.load('img/tijolo.jpeg')
 
+        #Tijolo
         linha_contagem = 0
         for linha in dados:
             coluna_contagem = 0
