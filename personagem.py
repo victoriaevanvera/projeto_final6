@@ -12,7 +12,7 @@ class Personagem:
         self.janela_largura = janela_largura
         self.janela_altura = janela_altura
 
-        # Carrega e ajusta o tamanho da imagem do personagem
+        # Carrega e ajusta o tamanho da imagem do personagem (para ele n ficar flutuando na linha)
         img_bruta = pygame.image.load('img/personagem.png').convert_alpha()
         area_util = img_bruta.get_bounding_rect()
         img_recortada = img_bruta.subsurface(area_util)
@@ -21,9 +21,10 @@ class Personagem:
         # Gravidade e pulos
         self.vel_y = 0
         self.gravity = 0.8
-        self.jump_strength = -15
+        self.jump_strength = -15 ##Pulo
         self.on_ground = False
 
+    #Função que define os movimentos
     def handle_movement(self, lista_blocos):
         dx = 0
         keys = pygame.key.get_pressed()
