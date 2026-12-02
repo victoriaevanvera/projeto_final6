@@ -2,6 +2,7 @@ import pygame
 from pygame.locals import *
 from personagem import Personagem
 from mundo import Mundo  
+from coletavel import Coletavel
 
 pygame.init()
 
@@ -63,6 +64,7 @@ dados_mundo[-1] = [1] * colunas
 # Criando os objetos
 mundo = Mundo(dados_mundo, lado_grade) 
 player = Personagem(100, 600, largura_mundo, janela_altura)
+cracha = Coletavel(3813, 248)
 
 # Loop do Jogo
 correr = True
@@ -71,7 +73,7 @@ while correr:
         #Encerra ao clicar no x vermelho
         if event.type == pygame.QUIT:
             correr = False
-
+            
     #Aplica as movimentações e gravidade
     player.handle_movement(mundo.bloco_list)
 
@@ -89,6 +91,15 @@ while correr:
     # desenhar_grade(janela, camera_x)
     mundo.desenho(janela, camera_x)  
     player.draw(janela, camera_x)
+
+    #Desenha o crachá  na tela
+    if not cracha.coletado:
+        cracha.draw(janela, camera_x)
+
+    #Coleta do crachá
+    if player.rect.colliderect(cracha.rect):
+        cracha.coletado = True
+
    
     #Atualiza janela
     pygame.display.update()

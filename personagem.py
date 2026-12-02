@@ -55,11 +55,11 @@ class Personagem:
         # Movimentação e colisão horizontal
         self.x += dx
         self.x = max(0, min(self.x, self.janela_largura - self.width))
-        personagem_rect = pygame.Rect(self.x, self.y, self.width, self.height)
+        self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
         
         for bloco in lista_blocos:
             plat_rect = bloco[1]
-            if personagem_rect.colliderect(plat_rect):
+            if self.rect.colliderect(plat_rect):
                 if dx > 0:
                     self.x = plat_rect.left - self.width
                 elif dx < 0:
@@ -68,11 +68,11 @@ class Personagem:
         # Movimentação e colisão vertical
         self.y += self.vel_y
         self.on_ground = False
-        personagem_rect = pygame.Rect(self.x, self.y, self.width, self.height)
+        self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
         
         for bloco in lista_blocos:
             plat_rect = bloco[1]
-            if personagem_rect.colliderect(plat_rect):
+            if self.rect.colliderect(plat_rect):
                 if self.vel_y > 0:
                     self.y = plat_rect.top - self.height
                     self.vel_y = 0
