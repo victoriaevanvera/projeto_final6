@@ -6,6 +6,8 @@ from coletavel import Coletavel
 
 pygame.init()
 
+
+
 # Definição da janela de jogo
 janela_largura = 1280
 janela_altura = 720
@@ -20,6 +22,14 @@ fundo = pygame.image.load('img/pano_final.png').convert()
 proporcao = fundo.get_width() / fundo.get_height()
 largura_mundo = int(janela_altura * proporcao)
 fundo = pygame.transform.scale(fundo, (largura_mundo, janela_altura))
+
+# carregamento das telas do jogo
+tela_inicial = pygame.image.load('img/tela_inicial.jpg')
+tela_derrota = pygame.image.load('img/tela_derrota.jpg')
+tela_vitoria = pygame.image.load('img/tela_vitoria.jpg')
+
+#fonte cronometro
+fonte_cronometro = pygame.font.Font(None, 40)
 
 # Grade (opcional)
 def desenhar_grade(tela, camera_x=0):
@@ -66,6 +76,30 @@ mundo = Mundo(dados_mundo, lado_grade)
 player = Personagem(100, 600, largura_mundo, janela_altura)
 cracha = Coletavel(3813, 248)
 
+#função para reiniciar o jogo
+def reiniciar_jogo():
+    global tempo_restante, estado_tela
+
+    tempo_restante = tempo_limite
+    estado_tela = "jogando"
+
+    player.x = 100
+    player.y = 600
+    player.vel_y = 0
+    player.on_ground = False
+    player.rect = pygame.Rect(
+        player.x, player.y, player.width, player.height
+    )
+
+    cracha.coletado = False
+
+# variavel do estado da telaa
+estado_tela = 'inicial' 
+
+# duração incial 
+tempo_limite = 60
+tempo_restante = tempo_limite
+
 # Loop do Jogo
 correr = True
 while correr:
@@ -73,36 +107,72 @@ while correr:
         #Encerra ao clicar no x vermelho
         if event.type == pygame.QUIT:
             correr = False
-            
-    #Aplica as movimentações e gravidade
-    player.handle_movement(mundo.bloco_list)
 
-    #camera_x = Quantos pixels deslizou para direita
-    #Centraliza a camera
-    camera_x = player.x - janela_largura // 2
+        if event.type == pygame.KEYDOWN:
+            #inicia o jogo a partir da tela inicial
+            if estado_tela == "inicial" and event.key == pygame.K_RETURN:
+                estado_tela = "jogando"
 
-    #Nao deixa a camera ultrapassar o mapa
-    camera_x = max(0, min(camera_x, largura_mundo - janela_largura))
+            #reinicia o jogo na vitoria ou na derrota
+            if estado_tela in ("derrota", "vitoria") and event.key == pygame.K_RETURN:
+                reiniciar_jogo()
 
-    #Desenho em camadas == ordem dos planos
-    janela.blit(fundo, (-camera_x, 0))
+    
+    tempo_frame = clock.tick(60) #calcula os milissegundos desde o ultimo frame
 
-    #Para ativar a grade basta apagar a #:  
-    # desenhar_grade(janela, camera_x)
-    mundo.desenho(janela, camera_x)  
-    player.draw(janela, camera_x)
+    #colocar a tela inicial
+    if estado_tela == 'inicial':
+        janela.blit(tela_inicial, (0, 0))
 
-    #Desenha o crachá  na tela
-    if not cracha.coletado:
-        cracha.draw(janela, camera_x)
+    # jogo em si
+    elif estado_tela == 'jogando':
+        #Aplica as movimentações e gravidade
+        player.handle_movement(mundo.bloco_list)
 
-    #Coleta do crachá
-    if player.rect.colliderect(cracha.rect):
-        cracha.coletado = True
+        #camera_x = Quantos pixels deslizou para direita
+        #Centraliza a camera
+        camera_x = player.x - janela_largura // 2
+
+        #Nao deixa a camera ultrapassar o mapa
+        camera_x = max(0, min(camera_x, largura_mundo - janela_largura))
+
+        #Desenho em camadas == ordem dos planos
+        janela.blit(fundo, (-camera_x, 0))
+
+        #Para ativar a grade basta apagar a #:  
+        # desenhar_grade(janela, camera_x)
+        mundo.desenho(janela, camera_x)  
+        player.draw(janela, camera_x)
+
+        #Desenha o crachá  na tela
+        if not cracha.coletado:
+            cracha.draw(janela, camera_x)
+
+        #Coleta do crachá
+        if player.rect.colliderect(cracha.rect):
+            cracha.coletado = True
+
+        #faz a passagem do tempo
+        tempo_restante -= tempo_frame / 1000
+        if tempo_restante <= 0:
+            tempo_restante = 0
+            estado_tela = 'derrota'
+
+        #mostra o tempo na tela
+        texto_cronometro = fonte_cronometro.render(str(int(tempo_restante)), True, (255, 255, 255))
+        janela.blit(texto_cronometro, (20, 20))
+
+    #colcoa a tela de derrota
+    elif estado_tela == "derrota":
+        janela.blit(tela_derrota, (0, 0))
+
+    #colocar a tela de vitoria
+    elif estado_tela == 'vitoria':
+        janela.blit(tela_vitoria, (0, 0))
 
    
     #Atualiza janela
     pygame.display.update()
-    clock.tick(60)
+    
 
 pygame.quit()
