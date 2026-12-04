@@ -6,9 +6,6 @@ from coletavel import Coletavel
 
 pygame.init()
 
-#variaveis de controle de jogo
-venceu = False
-perdeu = False
 
 
 # Definição da janela de jogo
@@ -31,6 +28,8 @@ tela_inicial = pygame.image.load('img/tela_inicial.jpg')
 tela_derrota = pygame.image.load('img/tela_derrota.jpg')
 tela_vitoria = pygame.image.load('img/tela_vitoria.jpg')
 
+#fonte cronometro
+fonte_cronometro = pygame.font.Font(None, 40)
 
 # Grade (opcional)
 def desenhar_grade(tela, camera_x=0):
@@ -80,6 +79,10 @@ cracha = Coletavel(3813, 248)
 # variavel do estado da telaa
 estado_tela = 'inicial' 
 
+# duração incial 
+tempo_limite = 60
+tempo_restante = tempo_limite
+
 # Loop do Jogo
 correr = True
 while correr:
@@ -91,6 +94,9 @@ while correr:
         if event.type == pygame.KEYDOWN:
             if estado_tela == "inicial" and event.key == pygame.K_RETURN:
                 estado_tela = "jogando"
+
+    
+    tempo_frame = clock.tick(60) #calcula os milissegundos desde o ultimo frame
 
     #colocar a tela inicial
     if estado_tela == 'inicial':
@@ -124,6 +130,16 @@ while correr:
         if player.rect.colliderect(cracha.rect):
             cracha.coletado = True
 
+        #faz a passagem do tempo
+        tempo_restante -= tempo_frame / 1000
+        if tempo_restante <= 0:
+            tempo_restante = 0
+            estado_tela = 'derrota'
+
+        #mostra o tempo na tela
+        texto_cronometro = fonte_cronometro.render(str(int(tempo_restante)), True, (255, 255, 255))
+        janela.blit(texto_cronometro, (20, 20))
+
     #colcoa a tela de derrota
     elif estado_tela == "derrota":
         janela.blit(tela_derrota, (0, 0))
@@ -135,6 +151,6 @@ while correr:
    
     #Atualiza janela
     pygame.display.update()
-    clock.tick(60)
+    
 
 pygame.quit()
