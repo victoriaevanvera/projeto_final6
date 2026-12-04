@@ -76,6 +76,23 @@ mundo = Mundo(dados_mundo, lado_grade)
 player = Personagem(100, 600, largura_mundo, janela_altura)
 cracha = Coletavel(3813, 248)
 
+#função para reiniciar o jogo
+def reiniciar_jogo():
+    global tempo_restante, estado_tela
+
+    tempo_restante = tempo_limite
+    estado_tela = "jogando"
+
+    player.x = 100
+    player.y = 600
+    player.vel_y = 0
+    player.on_ground = False
+    player.rect = pygame.Rect(
+        player.x, player.y, player.width, player.height
+    )
+
+    cracha.coletado = False
+
 # variavel do estado da telaa
 estado_tela = 'inicial' 
 
@@ -92,8 +109,13 @@ while correr:
             correr = False
 
         if event.type == pygame.KEYDOWN:
+            #inicia o jogo a partir da tela inicial
             if estado_tela == "inicial" and event.key == pygame.K_RETURN:
                 estado_tela = "jogando"
+
+            #reinicia o jogo na vitoria ou na derrota
+            if estado_tela in ("derrota", "vitoria") and event.key == pygame.K_RETURN:
+                reiniciar_jogo()
 
     
     tempo_frame = clock.tick(60) #calcula os milissegundos desde o ultimo frame
