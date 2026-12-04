@@ -35,7 +35,7 @@ else:
 pygame.init()
  
 tela = pygame.display.set_mode((janela_largura, janela_altura))
-pygame.display.set_caption('Editor de Fases - Clique: Alternar | S: Salvar Matriz')
+pygame.display.set_caption('Editor de Fases - Clique: Alternar (0/1/2)| S: Salvar Matriz')
 clock = pygame.time.Clock()
  
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -50,11 +50,14 @@ fundo = pygame.transform.scale(fundo, (largura_mundo, janela_altura))
 #Imagem do Tijolo: carrega e dimensiona
 tijolo_img = pygame.image.load(os.path.join(base_dir, 'img/tijolo.jpeg')).convert()
 tijolo_img = pygame.transform.scale(tijolo_img, (lado_grade, lado_grade))
+
+# Imagem do Crachá: carrega e dimensiona
+cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png')).convert_alpha()
+cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
  
 # Calcula a Matriz total
 total_colunas = largura_mundo // lado_grade   # 168 colunas
 total_linhas = janela_altura // lado_grade    # 18 linhas
- 
  
  
 #Quantos pixels deslizou para a direita
@@ -71,19 +74,20 @@ def desenhar_grade(superficie, cam_x):
         pygame.draw.line(superficie, cor_linha, (x, 0), (x, janela_altura), 1)
     for y in range(0, janela_altura, lado_grade):
         pygame.draw.line(superficie, cor_linha, (0, y), (janela_largura, y), 1)
- 
-#Converte o desenho em Matriz
+
+# Converte o desenho em Matriz
 def desenhar_blocos(superficie, cam_x):
     for linha_idx, linha in enumerate(dados_mundo):
         for col_idx, valor in enumerate(linha):
-            # Desenha tijolo onde for 1 -- para adicionar mais objetos adicione mais números (mais if)
-            if valor == 1:  
-                pos_x = col_idx * lado_grade - cam_x
-                pos_y = linha_idx * lado_grade
- 
-                # Só desenha o que estiver visível na tela atual
-                if -lado_grade <= pos_x <= janela_largura:
+            pos_x = col_idx * lado_grade - cam_x
+            pos_y = linha_idx * lado_grade
+
+            # Só desenha o que estiver visível na tela atual
+            if -lado_grade <= pos_x <= janela_largura:
+                if valor == 1:
                     superficie.blit(tijolo_img, (pos_x, pos_y))
+                elif valor == 2:
+                    superficie.blit(cracha_img, (pos_x, pos_y))
  
  
 #IMPRIME A MATRIZ NO TERMINAL 
@@ -127,8 +131,8 @@ while rodando:
         linha = mouse_y // lado_grade
  
         if 0 <= linha < total_linhas and 0 <= coluna < total_colunas:
-            # Alterna entre 0 (vazio) e 1 (tijolo) - para mais objetos: (valor + 1) % 3
-            dados_mundo[linha][coluna] = 1 if dados_mundo[linha][coluna] == 0 else 0
+            # Alterna entre 0 (vazio), 1 (tijolo) e 2 (crachá)
+            dados_mundo[linha][coluna] = (dados_mundo[linha][coluna] + 1) % 3
  
     #soltou o botão do mouse
     if not mouse_botoes[0]:
