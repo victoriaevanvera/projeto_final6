@@ -1,14 +1,36 @@
 import os
 import pygame
 
+def adicionar_contorno(imagem, cor=(255, 255, 255), espessura=2):
+    mascara = pygame.mask.from_surface(imagem)
+    contorno_surf = mascara.to_surface(setcolor=cor, unsetcolor=(0, 0, 0, 0))
+    
+    w, h = imagem.get_size()
+    nova_imagem = pygame.Surface((w + espessura * 2, h + espessura * 2), pygame.SRCALPHA)
+    
+    # Desenha a silhueta branca 
+    for dx in range(-espessura, espessura + 1):
+        for dy in range(-espessura, espessura + 1):
+            if dx != 0 or dy != 0:
+                nova_imagem.blit(contorno_surf, (espessura + dx, espessura + dy))
+                
+    # Desenha a imagem original do crachá por cima no centro
+    nova_imagem.blit(imagem, (espessura, espessura))
+    return nova_imagem
+
 class Mundo:
     def __init__(self, dados, lado_grade):
-        self.bloco_list = []
+        self.bloco_list = []   # Blocos sólidos (colisão)
+        self.cracha_list = []  # Coletáveis (sem colisão física)
         
         #Imagens
         base_dir = os.path.dirname(os.path.abspath(__file__))
         tijolo_img = pygame.image.load(os.path.join(base_dir, 'img/tijolo.jpeg')).convert()
+        cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png')).convert_alpha()
 
+        # Redimensiona e aplica o contorno branco no crachá
+        cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
+        cracha_img = adicionar_contorno(cracha_img, cor=(255, 255, 255), espessura=2)
         
         linha_contagem = 0
         for linha in dados:
@@ -21,11 +43,23 @@ class Mundo:
                     img_rect.x = coluna_contagem * lado_grade
                     img_rect.y = linha_contagem * lado_grade
                     self.bloco_list.append((img, img_rect))
+                #Crachá == Coletavel
+                elif bloco == 2:
+                    img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
+                    img_rect = img.get_rect()
+                    img_rect.x = coluna_contagem * lado_grade -2
+                    img_rect.y = linha_contagem * lado_grade -2
+                    self.cracha_list.append((img, img_rect))
                     
         #Avançam os contadores para o proximo quadrado
                 coluna_contagem += 1
             linha_contagem += 1
 
     def desenho(self, janela, camera_x=0):
-        for bloco in self.bloco_list:
-            janela.blit(bloco[0], (bloco[1].x - camera_x, bloco[1].y))
+            #Desenhar os blocos
+            for bloco in self.bloco_list:
+                janela.blit(bloco[0], (bloco[1].x - camera_x, bloco[1].y))
+            
+            #Desenhar os Crachas
+            for cracha in self.cracha_list:
+                janela.blit(cracha[0], (cracha[1].x - camera_x, cracha[1].y))
