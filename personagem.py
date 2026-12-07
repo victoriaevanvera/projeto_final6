@@ -58,6 +58,13 @@ class Personagem:
         self.jump_strength = -15 ##impulso do pulo
         self.on_ground = False
 
+        #som do pulo
+        self.som_pulo = pygame.mixer.Sound('som/jump.mp3')
+        self.som_pulo.set_volume(0.3)  # abaixei o volume do som
+
+        #musica de fundo
+        self.musicafundo = pygame.mixer.Sound('som/backgroundmusic.mp3')
+
 
     #Função que define os movimentos
     def handle_movement(self, lista_blocos):
@@ -68,6 +75,7 @@ class Personagem:
         if keys[pygame.K_UP] and self.on_ground:
             self.vel_y = self.jump_strength
             self.on_ground = False
+            self.som_pulo.play()  #toca o som do pulo
 
         #Esquerda
         if keys[pygame.K_LEFT]:

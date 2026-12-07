@@ -8,6 +8,10 @@ from selecao import TelaSelecao
 pygame.init()
 
 
+#sons tela derrota e vitoria
+som_game_over = pygame.mixer.Sound('som/gameover.mp3')
+som_vitoria = pygame.mixer.Sound('som/victory.mp3')
+
 # Definição da janela de jogo
 janela_largura = 1280
 janela_altura = 720
@@ -83,24 +87,21 @@ icone_cracha_hud = pygame.transform.scale(icone_cracha_hud, (36, 36))
 
 #função para reiniciar o jogo
 def reiniciar_jogo():
-    global tempo_restante, estado_tela
-
+    global tempo_restante, estado_tela, mundo, crachas_coletados, tela_selecao
+    tela_selecao = TelaSelecao(janela_largura, janela_altura)
     tempo_restante = tempo_limite
-    estado_tela = "jogando"
-
-    player.x = 100
-    player.y = 600
-    player.vel_y = 0
-    player.on_ground = False
-    player.rect = pygame.Rect(
-        player.x, player.y, player.width, player.height
-    )
+    estado_tela = "inicial" #ele volta p tela inicial quando vc tenta de novo
+    mundo = Mundo(dados_mundo, lado_grade)
+    crachas_coletados = 0
+    #para a musica de vitoria ou derrota quando reinicia
+    som_game_over.stop()
+    som_vitoria.stop()
 
 # variavel do estado da telaa
 estado_tela = 'inicial' 
 
 # duração incial 
-tempo_limite = 60
+tempo_limite = 120
 tempo_restante = tempo_limite
 
 # Loop do Jogo
@@ -122,11 +123,15 @@ while correr:
             elif estado_tela in ("derrota", "vitoria") and event.key == pygame.K_RETURN:
                 reiniciar_jogo()
 
-            if estado_tela == "selecao":
+            elif estado_tela == "selecao":
                 personagem_escolhido = tela_selecao.realizar_evento(event)
                 if personagem_escolhido is not None:
                     player = Personagem(100, 600, largura_mundo, janela_altura, tipo=personagem_escolhido)
                     estado_tela = "jogando"
+                    #musica de fundo quando a partida inicia
+                    pygame.mixer.music.load('som/backgroundmusic.mp3')
+                    pygame.mixer.music.set_volume(0.3)
+                    pygame.mixer.music.play(-1)
 
     
     tempo_frame = clock.tick(60) #calcula os milissegundos desde o ultimo frame
@@ -176,10 +181,16 @@ while correr:
         janela.blit(texto_placar, (1180, 22))
 
         #Faz a passagem do tempo
-        tempo_restante -= tempo_frame / 1000
+        tempo_restante -= tempo_frame / 1000   # <- essa linha
         if tempo_restante <= 0:
             tempo_restante = 0
             estado_tela = 'derrota'
+            pygame.mixer.music.stop()
+            som_game_over.play()
+        elif crachas_coletados == total_crachas:
+            estado_tela = 'vitoria'
+            pygame.mixer.music.stop()
+            som_vitoria.play()
 
         #mostra o tempo na tela
         texto_cronometro = fonte_cronometro.render(str(int(tempo_restante)), True, (255, 255, 255))
