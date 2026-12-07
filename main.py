@@ -2,6 +2,7 @@ import pygame
 from pygame.locals import *
 from personagem import Personagem
 from mundo import Mundo  
+from selecao import TelaSelecao
 
 
 pygame.init()
@@ -72,7 +73,8 @@ dados_mundo[-1] = [1] * colunas
 
 # Criando os objetos
 mundo = Mundo(dados_mundo, lado_grade) 
-player = Personagem(100, 600, largura_mundo, janela_altura)
+tela_selecao = TelaSelecao(janela_largura, janela_altura)
+player = None
 
 # Configuração do placar de crachas
 fonte_hud = pygame.font.SysFont('arial', 32, bold=True)
@@ -114,11 +116,17 @@ while correr:
         if event.type == pygame.KEYDOWN:
             #inicia o jogo a partir da tela inicial
             if estado_tela == "inicial" and event.key == pygame.K_RETURN:
-                estado_tela = "jogando"
+                estado_tela = "selecao"
 
             #reinicia o jogo na vitoria ou na derrota
-            if estado_tela in ("derrota", "vitoria") and event.key == pygame.K_RETURN:
+            elif estado_tela in ("derrota", "vitoria") and event.key == pygame.K_RETURN:
                 reiniciar_jogo()
+
+            if estado_tela == "selecao":
+                personagem_escolhido = tela_selecao.realizar_evento(event)
+                if personagem_escolhido is not None:
+                    player = Personagem(100, 600, largura_mundo, janela_altura, tipo=personagem_escolhido)
+                    estado_tela = "jogando"
 
     
     tempo_frame = clock.tick(60) #calcula os milissegundos desde o ultimo frame
@@ -126,6 +134,9 @@ while correr:
     #colocar a tela inicial
     if estado_tela == 'inicial':
         janela.blit(tela_inicial, (0, 0))
+
+    elif estado_tela == 'selecao':
+        tela_selecao.draw(janela)
 
     # jogo em si
     elif estado_tela == 'jogando':
