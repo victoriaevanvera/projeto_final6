@@ -1,8 +1,9 @@
 import os
 import pygame
 
+
 class Personagem:
-    def __init__(self, x, y, janela_largura, janela_altura):
+    def __init__(self, x, y, janela_largura, janela_altura, tipo = 'estudante1'):
         #posição inicial do personagem no mundo
         self.x = x
         self.y = y
@@ -12,14 +13,16 @@ class Personagem:
         #velocidade do deslocamento
         self.speed = 5
 
-        # Guarda o tamanho da tela 
+        # Guarda o tamanho da tela
         self.janela_largura = janela_largura
         self.janela_altura = janela_altura
 
+        prefixo = tipo.replace(" ", "").lower()
+
         # Carrega os frames da animação
         base_dir = os.path.dirname(os.path.abspath(__file__))
-        fotos = ['parado.png', 'caindo.png', 'correndo1.png', 'correndo2.png', 'correndo3.png']
-        
+        fotos = [f'{prefixo}_parado.png', f'{prefixo}_caindo.png', f'{prefixo}_correndo1.png', f'{prefixo}_correndo2.png', f'{prefixo}_correndo3.png']
+       
         imagens_brutas = []
         for nome in fotos:
             caminho = os.path.join(base_dir, 'img', nome)
@@ -48,12 +51,13 @@ class Personagem:
         self.ultimo_tempo_chao = pygame.time.get_ticks()
         self.velocidade_animação = 100  #ms entre cada frame
         self.olhando_direita = True
-        
+       
         # Gravidade e pulos
         self.vel_y = 0
         self.gravity = 0.8
         self.jump_strength = -15 ##impulso do pulo
         self.on_ground = False
+
 
     #Função que define os movimentos
     def handle_movement(self, lista_blocos):
@@ -82,7 +86,7 @@ class Personagem:
         self.x += dx
         self.x = max(0, min(self.x, self.janela_largura - self.width))
         self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
-        
+       
         for bloco in lista_blocos:
             plat_rect = bloco[1]
             if self.rect.colliderect(plat_rect):
@@ -91,11 +95,12 @@ class Personagem:
                 elif dx < 0:
                     self.x = plat_rect.right
 
+        
         # Movimentação e colisão vertical
         self.y += self.vel_y
         self.on_ground = False
         self.rect = pygame.Rect(self.x, self.y, self.width, self.height)
-        
+       
         for bloco in lista_blocos:
             plat_rect = bloco[1]
             if self.rect.colliderect(plat_rect):
@@ -106,6 +111,7 @@ class Personagem:
                 elif self.vel_y < 0:
                     self.y = plat_rect.bottom
                     self.vel_y = 0
+
 
         # Limite do chão da tela
         if self.y >= self.janela_altura - self.height:
@@ -120,6 +126,7 @@ class Personagem:
 
         #atualiza o frame no final do movimento
         self.atualizar_animacao(dx)
+
 
     def atualizar_animacao(self, dx):
         agora = pygame.time.get_ticks()
