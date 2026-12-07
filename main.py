@@ -8,9 +8,16 @@ from selecao import TelaSelecao
 pygame.init()
 
 
-#sons tela derrota e vitoria
+#sons
 som_game_over = pygame.mixer.Sound('som/gameover.mp3')
 som_vitoria = pygame.mixer.Sound('som/victory.mp3')
+som_select = pygame.mixer.Sound('som/select.mp3')
+som_item = pygame.mixer.Sound('som/item.mp3')
+som_item.set_volume(0.3)
+
+pygame.mixer.music.load('som/musicatelainicio.mp3')
+pygame.mixer.music.set_volume(0.5)
+pygame.mixer.music.play(-1)
 
 # Definição da janela de jogo
 janela_largura = 1280
@@ -96,6 +103,9 @@ def reiniciar_jogo():
     #para a musica de vitoria ou derrota quando reinicia
     som_game_over.stop()
     som_vitoria.stop()
+    pygame.mixer.music.load('som/musicatelainicio.mp3')
+    pygame.mixer.music.set_volume(0.5)
+    pygame.mixer.music.play(-1)
 
 # variavel do estado da telaa
 estado_tela = 'inicial' 
@@ -115,6 +125,8 @@ while correr:
             correr = False
 
         if event.type == pygame.KEYDOWN:
+            if estado_tela != "jogando":
+                som_select.play() 
             #inicia o jogo a partir da tela inicial
             if estado_tela == "inicial" and event.key == pygame.K_RETURN:
                 estado_tela = "selecao"
@@ -153,6 +165,7 @@ while correr:
             if player.rect.colliderect(cracha[1]):
                 mundo.cracha_list.remove(cracha)
                 crachas_coletados += 1
+                som_item.play()
 
         #camera_x = Quantos pixels deslizou para direita
         #Centraliza a camera
