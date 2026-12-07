@@ -21,16 +21,21 @@ def adicionar_contorno(imagem, cor=(255, 255, 255), espessura=2):
 class Mundo:
     def __init__(self, dados, lado_grade):
         self.bloco_list = []   # Blocos sólidos (colisão)
-        self.cracha_list = []  # Coletáveis (sem colisão física)
+        # Coletáveis (sem colisão física)
+        self.cracha_list = []  
+        self.caneta_list = []
         
         #Imagens
         base_dir = os.path.dirname(os.path.abspath(__file__))
         tijolo_img = pygame.image.load(os.path.join(base_dir, 'img/tijolo.jpeg')).convert()
         cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png')).convert_alpha()
+        caneta_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caneta.png')).convert_alpha()
 
-        # Redimensiona e aplica o contorno branco no crachá
+        # Redimensiona e aplica o contorno branco nos coletáveis
         cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
         cracha_img = adicionar_contorno(cracha_img, cor=(255, 255, 255), espessura=2)
+        caneta_img = pygame.transform.scale(caneta_img, (lado_grade, lado_grade))
+        caneta_img = adicionar_contorno(caneta_img, cor=(255, 255, 255), espessura=2)
         
         linha_contagem = 0
         for linha in dados:
@@ -43,13 +48,20 @@ class Mundo:
                     img_rect.x = coluna_contagem * lado_grade
                     img_rect.y = linha_contagem * lado_grade
                     self.bloco_list.append((img, img_rect))
-                #Crachá == Coletavel
+                #Crachá
                 elif bloco == 2:
-                    img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
-                    img_rect = img.get_rect()
-                    img_rect.x = coluna_contagem * lado_grade -2
-                    img_rect.y = linha_contagem * lado_grade -2
-                    self.cracha_list.append((img, img_rect))
+                    img_cracha = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
+                    img_cracha_rect = img_cracha.get_rect()
+                    img_cracha_rect.x = coluna_contagem * lado_grade -2
+                    img_cracha_rect.y = linha_contagem * lado_grade -2
+                    self.cracha_list.append((img_cracha, img_cracha_rect))
+                #Caneta
+                elif bloco == 3:
+                    img_caneta = pygame.transform.scale(caneta_img, (lado_grade, lado_grade))
+                    img_caneta_rect = img_caneta.get_rect()
+                    img_caneta_rect.x = coluna_contagem * lado_grade -2
+                    img_caneta_rect.y = linha_contagem * lado_grade -2
+                    self.caneta_list.append((img_caneta, img_caneta_rect))
                     
         #Avançam os contadores para o proximo quadrado
                 coluna_contagem += 1
@@ -60,6 +72,12 @@ class Mundo:
             for bloco in self.bloco_list:
                 janela.blit(bloco[0], (bloco[1].x - camera_x, bloco[1].y))
             
-            #Desenhar os Crachas
+            #Desenhar os crachas
             for cracha in self.cracha_list:
                 janela.blit(cracha[0], (cracha[1].x - camera_x, cracha[1].y))
+
+            #Desenhar as canetas
+            for caneta in self.caneta_list:
+                janela.blit(caneta[0], (caneta[1].x - camera_x, caneta[1].y))
+            
+ 

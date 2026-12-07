@@ -51,9 +51,11 @@ fundo = pygame.transform.scale(fundo, (largura_mundo, janela_altura))
 tijolo_img = pygame.image.load(os.path.join(base_dir, 'img/tijolo.jpeg')).convert()
 tijolo_img = pygame.transform.scale(tijolo_img, (lado_grade, lado_grade))
 
-# Imagem do Crachá: carrega e dimensiona
+# Imagem dos Coletáveis: carrega e dimensiona
 cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png')).convert_alpha()
 cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
+caneta_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caneta.png')).convert_alpha()
+caneta_img = pygame.transform.scale(caneta_img, (lado_grade, lado_grade))
  
 # Calcula a Matriz total
 total_colunas = largura_mundo // lado_grade   # 168 colunas
@@ -88,6 +90,8 @@ def desenhar_blocos(superficie, cam_x):
                     superficie.blit(tijolo_img, (pos_x, pos_y))
                 elif valor == 2:
                     superficie.blit(cracha_img, (pos_x, pos_y))
+                elif valor == 3:
+                    superficie.blit(caneta_img, (pos_x, pos_y))
  
  
 #IMPRIME A MATRIZ NO TERMINAL 
@@ -131,8 +135,8 @@ while rodando:
         linha = mouse_y // lado_grade
  
         if 0 <= linha < total_linhas and 0 <= coluna < total_colunas:
-            # Alterna entre 0 (vazio), 1 (tijolo) e 2 (crachá)
-            dados_mundo[linha][coluna] = (dados_mundo[linha][coluna] + 1) % 3
+            # Alterna entre 0 (vazio), 1 (tijolo), 2 (crachá) e 3 (caneta)
+            dados_mundo[linha][coluna] = (dados_mundo[linha][coluna] + 1) % 4
  
     #soltou o botão do mouse
     if not mouse_botoes[0]:
