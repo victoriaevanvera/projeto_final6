@@ -96,12 +96,13 @@ icone_caneta_hud = pygame.transform.scale(icone_caneta_hud, (36, 36))
 
 #função para reiniciar o jogo
 def reiniciar_jogo():
-    global tempo_restante, estado_tela, mundo, crachas_coletados, tela_selecao
+    global tempo_restante, estado_tela, mundo, crachas_coletados, tela_selecao, canetas_coletadas
     tela_selecao = TelaSelecao(janela_largura, janela_altura)
     tempo_restante = tempo_limite
     estado_tela = "inicial" #ele volta p tela inicial quando vc tenta de novo
     mundo = Mundo(dados_mundo, lado_grade)
     crachas_coletados = 0
+    canetas_coletadas = 0
     #para a musica de vitoria ou derrota quando reinicia
     som_game_over.stop()
     som_vitoria.stop()
@@ -176,6 +177,7 @@ while correr:
             if player.rect.colliderect(caneta[1]):
                 mundo.caneta_list.remove(caneta)
                 canetas_coletadas += 1
+                som_item.play()
 
         #camera_x = Quantos pixels deslizou para direita
         #Centraliza a camera
@@ -216,7 +218,7 @@ while correr:
             estado_tela = 'derrota'
             pygame.mixer.music.stop()
             som_game_over.play()
-        elif crachas_coletados == total_crachas:
+        elif crachas_coletados == total_crachas and canetas_coletadas >= minimo_canetas:
             estado_tela = 'vitoria'
             pygame.mixer.music.stop()
             som_vitoria.play()
