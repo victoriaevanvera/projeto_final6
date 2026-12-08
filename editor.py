@@ -35,7 +35,7 @@ else:
 pygame.init()
  
 tela = pygame.display.set_mode((janela_largura, janela_altura))
-pygame.display.set_caption('Editor de Fases - Clique: Alternar (0/1/2)| S: Salvar Matriz')
+pygame.display.set_caption('Editor - 0 vazio, 1 tijolo, 2 crachá, 3 caneta, 4 energético, 5 caipi | S: Salvar')
 clock = pygame.time.Clock()
  
 base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +56,11 @@ cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png'
 cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
 caneta_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caneta.png')).convert_alpha()
 caneta_img = pygame.transform.scale(caneta_img, (lado_grade, lado_grade))
- 
+energetico_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_energetico.png')).convert_alpha()
+energetico_img = pygame.transform.scale(energetico_img, (lado_grade, lado_grade))
+caipi_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caipi.png')).convert_alpha()
+caipi_img = pygame.transform.scale(caipi_img, (lado_grade, lado_grade))
+
 # Calcula a Matriz total
 total_colunas = largura_mundo // lado_grade   # 168 colunas
 total_linhas = janela_altura // lado_grade    # 18 linhas
@@ -92,7 +96,10 @@ def desenhar_blocos(superficie, cam_x):
                     superficie.blit(cracha_img, (pos_x, pos_y))
                 elif valor == 3:
                     superficie.blit(caneta_img, (pos_x, pos_y))
- 
+                elif valor == 4:
+                    superficie.blit(energetico_img, (pos_x, pos_y))
+                elif valor == 5:
+                    superficie.blit(caipi_img, (pos_x, pos_y))
  
 #IMPRIME A MATRIZ NO TERMINAL 
 ##Copiar e colar no dados_mundo na main.py
@@ -136,7 +143,7 @@ while rodando:
  
         if 0 <= linha < total_linhas and 0 <= coluna < total_colunas:
             # Alterna entre 0 (vazio), 1 (tijolo), 2 (crachá) e 3 (caneta)
-            dados_mundo[linha][coluna] = (dados_mundo[linha][coluna] + 1) % 4
+            dados_mundo[linha][coluna] = (dados_mundo[linha][coluna] + 1) % 6
  
     #soltou o botão do mouse
     if not mouse_botoes[0]:

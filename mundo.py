@@ -24,18 +24,26 @@ class Mundo:
         # Coletáveis (sem colisão física)
         self.cracha_list = []  
         self.caneta_list = []
+        self.energetico_list = []
+        self.caipi_list = []
         
         #Imagens
         base_dir = os.path.dirname(os.path.abspath(__file__))
         tijolo_img = pygame.image.load(os.path.join(base_dir, 'img/tijolo.jpeg')).convert()
         cracha_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cracha.png')).convert_alpha()
         caneta_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caneta.png')).convert_alpha()
+        energetico_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_energetico.png')).convert_alpha()
+        caipi_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caipi.png')).convert_alpha()
 
         # Redimensiona e aplica o contorno branco nos coletáveis
         cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
         cracha_img = adicionar_contorno(cracha_img, cor=(255, 255, 255), espessura=2)
         caneta_img = pygame.transform.scale(caneta_img, (lado_grade, lado_grade))
         caneta_img = adicionar_contorno(caneta_img, cor=(255, 255, 255), espessura=2)
+        energetico_img = pygame.transform.scale(energetico_img, (lado_grade, lado_grade)) 
+        energetico_img = adicionar_contorno(energetico_img, cor=(255, 255, 255), espessura=2)
+        caipi_img = pygame.transform.scale(caipi_img, (lado_grade, lado_grade))
+        caipi_img = adicionar_contorno(caipi_img, cor=(255, 255, 255), espessura=2)
         
         linha_contagem = 0
         for linha in dados:
@@ -62,6 +70,19 @@ class Mundo:
                     img_caneta_rect.x = coluna_contagem * lado_grade -2
                     img_caneta_rect.y = linha_contagem * lado_grade -2
                     self.caneta_list.append((img_caneta, img_caneta_rect))
+                # Energético: valor 4
+                elif bloco == 4:
+                    rect = energetico_img.get_rect()
+                    rect.x = coluna_contagem * lado_grade - 2
+                    rect.y = linha_contagem * lado_grade - 2
+                    self.energetico_list.append((energetico_img, rect))
+
+                # Caipi: valor 5 (inverte os controles)
+                elif bloco == 5:
+                    rect = caipi_img.get_rect()
+                    rect.x = coluna_contagem * lado_grade - 2
+                    rect.y = linha_contagem * lado_grade - 2
+                    self.caipi_list.append((caipi_img, rect))
                     
         #Avançam os contadores para o proximo quadrado
                 coluna_contagem += 1
@@ -79,5 +100,12 @@ class Mundo:
             #Desenhar as canetas
             for caneta in self.caneta_list:
                 janela.blit(caneta[0], (caneta[1].x - camera_x, caneta[1].y))
-            
+
+            #desenhar os energeticos
+            for energetico in self.energetico_list:
+                janela.blit(energetico[0],(energetico[1].x - camera_x, energetico[1].y))
+
+            #desenhar as caipis
+            for caipi in self.caipi_list:
+                janela.blit(caipi[0],(caipi[1].x - camera_x, caipi[1].y))
  

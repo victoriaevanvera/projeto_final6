@@ -11,7 +11,10 @@ class Personagem:
         self.width = 72
         self.height = 72
         #velocidade do deslocamento
-        self.speed = 5
+        self.velocidade_normal = 5
+        self.speed = self.velocidade_normal
+        self.energetico_ate = 0
+        self.caipi_ate = 0
 
         # Guarda o tamanho da tela
         self.janela_largura = janela_largura
@@ -65,25 +68,50 @@ class Personagem:
         #musica de fundo
         self.musicafundo = pygame.mixer.Sound('som/backgroundmusic.mp3')
 
+    def ativar_energetico(self):
+        # A velocidade aumentada dura 6 segundos.
+        self.energetico_ate = pygame.time.get_ticks() + 6000
+
+    def inverter_controles(self):
+        # A inversão dos controles dura 6 segundos.
+        self.caipi_ate = pygame.time.get_ticks() + 6000
+
 
     #Função que define os movimentos
     def handle_movement(self, lista_blocos):
         dx = 0
+        agora = pygame.time.get_ticks()
+
+        if agora < self.energetico_ate:
+            self.speed = 8
+        else:
+            self.speed = self.velocidade_normal
+
+        controles_invertidos = agora < self.caipi_ate
         keys = pygame.key.get_pressed()
 
-        #Pulo == pés no chão
-        if keys[pygame.K_UP] and self.on_ground:
+
+        #durante a inversão, o botão de pulo vira a seta pra baixo
+        botao_pulo = pygame.K_DOWN if controles_invertidos else pygame.K_UP
+
+        if keys[botao_pulo] and self.on_ground:
             self.vel_y = self.jump_strength
             self.on_ground = False
-            self.som_pulo.play()  #toca o som do pulo
+            self.som_pulo.play() #toca o som do pulo
 
-        #Esquerda
+        #com os controles invertidos, esquerda move para a direita
         if keys[pygame.K_LEFT]:
-            dx -= self.speed
+            if controles_invertidos:
+                dx += self.speed
+            else:
+                dx -= self.speed
 
-        #Direita
+        #com os controles invertidos, direita move para a esquerda
         if keys[pygame.K_RIGHT]:
-            dx += self.speed
+            if controles_invertidos:
+                dx -= self.speed
+            else:
+                dx += self.speed
 
         # Aplica a gravidade
         self.vel_y += self.gravity
