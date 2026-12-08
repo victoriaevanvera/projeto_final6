@@ -94,7 +94,7 @@ class Personagem:
         #durante a inversão, o botão de pulo vira a seta pra baixo
         botao_pulo = (pygame.K_DOWN, pygame.K_s) if controles_invertidos else (pygame.K_UP, pygame.K_w)
 
-        if keys[botao_pulo[0]] or keys[botao_pulo[1]] and self.on_ground:
+        if (keys[botao_pulo[0]] or keys[botao_pulo[1]]) and self.on_ground:
             self.vel_y = self.jump_strength
             self.on_ground = False
             self.som_pulo.play() #toca o som do pulo
