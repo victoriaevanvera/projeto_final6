@@ -23,9 +23,9 @@ class TelaSelecao:
 
     def realizar_evento(self, event):
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
+            if event.key in (pygame.K_LEFT, pygame.K_a):
                 self.selecionado = 'Estudante 1'       #menina
-            elif event.key == pygame.K_RIGHT:
+            elif event.key in (pygame.K_RIGHT, pygame.K_d):
                 self.selecionado = 'Estudante 2'    #menino
             elif event.key == pygame.K_RETURN and self.selecionado is not None:
                 return self.selecionado
