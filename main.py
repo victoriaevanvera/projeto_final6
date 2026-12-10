@@ -6,7 +6,6 @@ from selecao import TelaSelecao
 
 pygame.init()
 
-
 #sons
 som_game_over = pygame.mixer.Sound('som/gameover.mp3')
 som_vitoria = pygame.mixer.Sound('som/victory.mp3')
@@ -35,6 +34,7 @@ fundo = pygame.transform.scale(fundo, (largura_mundo, janela_altura))
 
 # carregamento das telas do jogo
 tela_inicial = pygame.image.load('img/tela_inicial.jpg')
+tela_instrucoes = pygame.image.load("img/tela_instrucoes.png")
 tela_derrota = pygame.image.load('img/tela_derrota.jpg')
 tela_vitoria = pygame.image.load('img/tela_vitoria.jpg')
 
@@ -150,6 +150,9 @@ while correr:
                 reiniciar_jogo()         
             #inicia o jogo a partir da tela inicial
             if estado_tela == "inicial" and event.key == pygame.K_RETURN:
+                estado_tela = "instrucoes"
+
+            elif estado_tela == "instrucoes" and event.key == pygame.K_RETURN:
                 estado_tela = "selecao"
 
             #reinicia o jogo na vitoria ou na derrota
@@ -172,6 +175,9 @@ while correr:
     #colocar a tela inicial
     if estado_tela == 'inicial':
         janela.blit(tela_inicial, (0, 0))
+
+    elif estado_tela == "instrucoes":
+        janela.blit(tela_instrucoes, (0,0))
 
     elif estado_tela == 'selecao':
         tela_selecao.draw(janela)
