@@ -133,7 +133,7 @@ O mapa é um único cenário panorâmico de rolagem lateral (6720 × 720 px) que
 
 <img src="img/tela_selecao.jpeg" width="600" alt="Seleção de personagem"/>
 
-*🧑‍🎓 Seleção de personagem: escolha entre o Estudante 1 e o Estudante 2*
+*🧑‍🎓 Seleção de personagem: escolha entre Elane e João Lucas*
 
 <img src="img/pano_final.png" width="100%" alt="Mapa completo do campus"/>
 
