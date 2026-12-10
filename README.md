@@ -80,7 +80,7 @@ O dia da prova chegou e, como sempre, você saiu atrasado. Entre você e a sala 
 | Resultado | Condição |
 |:---:|:---|
 | 🏆 **Vitória** | Coletar os 3 crachás e pelo menos 20 canetas antes de o tempo acabar. |
-| 💀 **Derrota** | O cronômetro zerar (você começa com **91 segundos**) ou pegar 3 hambúrgueres. |
+| 💀 **Derrota** | O cronômetro zerar (você começa com **90 segundos**) ou pegar 3 hambúrgueres. |
 
 ### 🧑‍🎓 Personagens Jogáveis
 
@@ -98,7 +98,7 @@ O mapa é um único cenário panorâmico de rolagem lateral (6720 × 720 px) que
 | Elemento | Quantidade |
 |---|:---:|
 | Crachás | 3 |
-| Canetas | 23 |
+| Canetas | 25 |
 | Cafés | 10 |
 | Energéticos | 8 |
 | Caipirinhas | 9 |
@@ -234,10 +234,10 @@ projeto_final6/
 
 ## 📝 Divisão de Trabalho
 
-- **Isabel Aguiar Maia**: *Responsável pela estruturação da base geral do jogo, desenvolveu as plataformas, o HUD, o editor de fases e a documentação técnica (README).*
+- **Isabel Aguiar Maia**: *Responsável pela estruturação da base geral do jogo, desenvolveu as plataformas, o HUD, a branch do editor de fases e a documentação técnica (README).*
 - **Juliana Alves Correia Neves**: *Desenvolveu a estruturação e a disposição geral do mapa, criou o plano de fundo contínuo e integrou as músicas e efeitos sonoros.*
 - **Kal el Braga Distassi**: *Desenvolveu a mecânica de colisão, criou a arte dos itens coletáveis, desenvolveu as telas inicial, de vitória e de derrota e ajudou na implementação de itens coletáveis (hambúrguer).*
-- **Manuela Cavalcante Marrone**: *Responsável pelo sistema de itens coletáveis (implementando o crachá, a caneta e o café) e criou a tela de instruções do jogo.*
+- **Manuela Cavalcante Marrone**: *Responsável pelo sistema de itens coletáveis (convertendo os sprites e implementando o crachá, a caneta e o café) e criou e implementou a tela de instruções do jogo.*
 - **Maria Victória de Vera Cruz Evangelista Silva**: *Responsável pelo desenvolvimento da movimentação e das mecânicas principais, implementou o painel de seleção e atuou na criação e design dos personagens e dos elementos visuais do plano de fundo.*
 - **Miguel Arthur de França Beltrão**: *Desenvolveu a movimentação contínua do mapa (scrolling), o sistema de câmera para acompanhar o personagem, o cronômetro e auxiliou na implementação de itens coletáveis (energético e caipirinha).*
 
