@@ -76,7 +76,6 @@ class Personagem:
         # A inversão dos controles dura 6 segundos.
         self.caipi_ate = pygame.time.get_ticks() + 6000
 
-
     #Função que define os movimentos
     def handle_movement(self, lista_blocos):
         dx = 0

@@ -27,6 +27,7 @@ class Mundo:
         self.energetico_list = []
         self.caipi_list = []
         self.hamburguer_list = []  
+        self.cafe_list = []
         
         #Imagens
         base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +37,7 @@ class Mundo:
         energetico_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_energetico.png')).convert_alpha()
         caipi_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_caipi.png')).convert_alpha()
         hamburguer_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_hamburguer.png')).convert_alpha()
+        cafe_img = pygame.image.load(os.path.join(base_dir, 'img/coletavel_cafe.png')).convert_alpha()
         
         # Redimensiona e aplica o contorno branco nos coletáveis
         cracha_img = pygame.transform.scale(cracha_img, (lado_grade, lado_grade))
@@ -48,6 +50,8 @@ class Mundo:
         caipi_img = adicionar_contorno(caipi_img, cor=(255, 255, 255), espessura=2)
         hamburguer_img = pygame.transform.scale(hamburguer_img, (lado_grade, lado_grade))
         hamburguer_img = adicionar_contorno(hamburguer_img, cor=(255, 255, 255), espessura=2)
+        cafe_img = pygame.transform.scale(cafe_img, (lado_grade, lado_grade))
+        cafe_img = adicionar_contorno(cafe_img, cor=(255, 255, 255), espessura=2)
 
         linha_contagem = 0
         for linha in dados:
@@ -80,7 +84,6 @@ class Mundo:
                     rect.x = coluna_contagem * lado_grade - 2
                     rect.y = linha_contagem * lado_grade - 2
                     self.energetico_list.append((energetico_img, rect))
-
                 # Caipi: valor 5 (inverte os controles)
                 elif bloco == 5:
                     rect = caipi_img.get_rect()
@@ -93,6 +96,12 @@ class Mundo:
                     rect.x = coluna_contagem * lado_grade - 2
                     rect.y = linha_contagem * lado_grade - 2
                     self.hamburguer_list.append((hamburguer_img, rect)) 
+                #Cafe: valor 7
+                elif bloco == 7:
+                    rect = cafe_img.get_rect()
+                    rect.x = coluna_contagem * lado_grade - 2
+                    rect.y = linha_contagem * lado_grade - 2
+                    self.cafe_list.append((cafe_img, rect)) 
                     
         #Avançam os contadores para o proximo quadrado
                 coluna_contagem += 1
@@ -119,7 +128,12 @@ class Mundo:
             for caipi in self.caipi_list:
                 janela.blit(caipi[0],(caipi[1].x - camera_x, caipi[1].y))
 
+            #Desenhar os hamburguers
             for hamburguer in self.hamburguer_list:
                 janela.blit(hamburguer[0],(hamburguer[1].x - camera_x, hamburguer[1].y))
+
+            #Desenhar os cafés
+            for cafe in self.cafe_list:
+                janela.blit(cafe[0],(cafe[1].x - camera_x, cafe[1].y))
 
  
