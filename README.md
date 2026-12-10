@@ -84,7 +84,7 @@ O dia da prova chegou e, como sempre, você saiu atrasado. Entre você e a sala 
 
 ### 🧑‍🎓 Personagens Jogáveis
 
-- **Elane** (menina) e **João Lucas** (menino): na tela de seleção, escolha com qual deles você vai enfrentar a corrida até a prova. Os dois têm animações próprias de parado, correndo e caindo.
+- **Estudante1** (menina) e **Estudante2** (menino): na tela de seleção, escolha com qual deles você vai enfrentar a corrida até a prova. Os dois têm animações próprias de parado, correndo e caindo.
 
 ### 🗺️ Cenário
 
