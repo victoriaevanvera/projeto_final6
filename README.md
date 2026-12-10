@@ -65,11 +65,11 @@ Ao percorrer o campus, você encontrará itens espalhados pelo mapa. Basta passa
 | Membro |
 |---|
 | *Isabel Aguiar Maia* |
-| *Nome do integrante 2* |
-| *Nome do integrante 3* |
-| *Nome do integrante 4* |
-| *Nome do integrante 5* |
-| *Nome do integrante 6* |
+| *Juliana Alves Correia Neves* |
+| *Kal el Braga Distassi* |
+| *Manuela Cavalcante Marrone* |
+| *Maria Victória de Vera Cruz Evangelista Silva* |
+| *Miguel Arthur de França Beltrão* |
 
 ---
 
@@ -156,7 +156,6 @@ projeto_final6/
 │   ├── estudante1_*.png    — sprites do Estudante 1 (parado, correndo1-3, caindo)
 │   ├── estudante2_*.png    — sprites do Estudante 2 (parado, correndo1-3, caindo)
 │   ├── coletavel_*.png     — ícones dos itens
-│   ├── fundo_01..07_*.jpeg — fundos de cada área do campus
 │   ├── pano_final.png      — mapa panorâmico usado como fundo da partida
 │   ├── tijolo.jpeg         — textura dos blocos sólidos
 │   └── tela_*.jpg/png      — telas de início, instruções, seleção, vitória e derrota
@@ -235,12 +234,12 @@ projeto_final6/
 
 ## 📝 Divisão de Trabalho
 
-- **Integrante 1**: *descrever*
-- **Integrante 2**: *descrever*
-- **Integrante 3**: *descrever*
-- **Integrante 4**: *descrever*
-- **Integrante 5**: *descrever*
-- **Integrante 6**: *descrever*
+- **Isabel Aguiar Maia**: *Responsável pela estruturação da base geral do jogo, desenvolveu as plataformas, o HUD, o editor de fases e a documentação técnica (README).*
+- **Juliana Alves Correia Neves**: *Desenvolveu a estruturação e a disposição geral do mapa, criou o plano de fundo contínuo e integrou as músicas e efeitos sonoros.*
+- **Kal el Braga Distassi**: *Desenvolveu a mecânica de colisão, criou a arte dos itens coletáveis, desenvolveu as telas inicial, de vitória e de derrota e ajudou na implementação de itens coletáveis (hambúrguer).*
+- **Manuela Cavalcante Marrone**: *Responsável pelo sistema de itens coletáveis (implementando o crachá, a caneta e o café) e criou a tela de instruções do jogo.*
+- **Maria Victória de Vera Cruz Evangelista Silva**: *Responsável pelo desenvolvimento da movimentação e das mecânicas principais, implementou o painel de seleção e atuou na criação e design dos personagens e dos elementos visuais do plano de fundo.*
+- **Miguel Arthur de França Beltrão**: *Desenvolveu a movimentação contínua do mapa (scrolling), o sistema de câmera para acompanhar o personagem, o cronômetro e auxiliou na implementação de itens coletáveis (energético e caipirinha).*
 
 ---
 
